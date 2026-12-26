@@ -17,7 +17,21 @@ import java.io.File
 class LiveWallpaperService : WallpaperService() {
 
     companion object {
-        var videoPath: String? = null
+        private const val PREFS_NAME = "wallpaper_manager_plus"
+        private const val KEY_VIDEO_PATH = "live_wallpaper_video_path"
+
+        // Stored on disk because Android restarts this service without the app
+        // (after a reboot or when the process is killed).
+        fun saveVideoPath(context: Context, path: String) {
+            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .edit()
+                .putString(KEY_VIDEO_PATH, path)
+                .apply()
+        }
+
+        private fun loadVideoPath(context: Context): String? =
+            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .getString(KEY_VIDEO_PATH, null)
     }
 
     override fun onCreateEngine(): Engine {
@@ -57,7 +71,7 @@ class LiveWallpaperService : WallpaperService() {
         private fun startPlayback() {
             stopPlayback()
 
-            val path = videoPath
+            val path = loadVideoPath(this@LiveWallpaperService)
             if (path.isNullOrEmpty()) {
                 return
             }
