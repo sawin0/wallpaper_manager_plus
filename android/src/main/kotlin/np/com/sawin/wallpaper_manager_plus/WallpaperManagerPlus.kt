@@ -100,7 +100,7 @@ class WallpaperManagerPlus : FlutterPlugin, MethodCallHandler, ActivityAware {
     }
 
     // Pass the video path to the wallpaper service
-    LiveWallpaperService.videoPath = currentVideoPath
+    LiveWallpaperService.saveVideoPath(context, currentVideoPath)
     isSettingWallpaper = true
 
     CoroutineScope(Dispatchers.Main).launch {
